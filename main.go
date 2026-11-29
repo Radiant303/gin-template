@@ -14,7 +14,6 @@ import (
 	"web_app/routes"
 	"web_app/settings"
 
-	"github.com/spf13/viper"
 	"go.uber.org/zap"
 )
 
@@ -54,7 +53,7 @@ func main() {
 	r := routes.Setup()
 	//6.注册服务（优雅关机）
 	srv := &http.Server{
-		Addr:    fmt.Sprintf(":%d", viper.GetInt("server.port")),
+		Addr:    fmt.Sprintf(":%d", settings.Conf.Port),
 		Handler: r,
 	}
 	go func() {
