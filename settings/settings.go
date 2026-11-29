@@ -55,8 +55,10 @@ func Init() (err error) {
 	viper.SetConfigFile("./config.yaml")
 
 	//方式2：指定配置文件名和配置文件的位置。viper自行查找可用的配置文件
-	//viper.SetConfigName("config") // 指定配置文件名称
+	//viper.SetConfigName("config") // 指定配置文件名称（不需要后缀）
 	//viper.AddConfigPath(".") // 指定查找配置文件的路径
+	//支持配置多个位置
+	//viper.AddConfigPath("./conf") // 指定查找配置文件的路径
 
 	//viper.SetConfigType("yaml")   // 指定配置文件类型(专用于远程获取)
 
