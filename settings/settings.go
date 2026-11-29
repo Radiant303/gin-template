@@ -46,10 +46,11 @@ type RedisConfig struct {
 }
 
 func Init() (err error) {
-	viper.SetConfigName("config") // 指定配置文件名称
-	viper.SetConfigType("yaml")   // 指定配置文件类型
-	viper.AddConfigPath(".")      // 指定查找配置文件的路径
-	err = viper.ReadInConfig()    // 读取配置信息
+	viper.SetConfigFile("config.yaml")
+	//viper.SetConfigName("config") // 指定配置文件名称
+	//viper.SetConfigType("yaml")   // 指定配置文件类型(专用于远程获取)
+	viper.AddConfigPath(".")   // 指定查找配置文件的路径
+	err = viper.ReadInConfig() // 读取配置信息
 	if err != nil {
 		fmt.Printf("viper.ReadInConfig() failed, err:%v\n", err)
 		return err
