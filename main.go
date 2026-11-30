@@ -11,6 +11,7 @@ import (
 	"web_app/dao/mysql"
 	"web_app/dao/redis"
 	"web_app/logger"
+	"web_app/pkg/snowflake"
 	"web_app/routes"
 	"web_app/settings"
 
@@ -49,6 +50,13 @@ func main() {
 		return
 	}
 	defer redis.Close()
+
+	//5. 初始化雪花ID生成器
+	if err := snowflake.Init(settings.Conf.StartTime, settings.Conf.MachineID); err != nil {
+		fmt.Printf("init snowflake failed, err:%v\n", err)
+		return
+	}
+
 	//5.注册路由
 	r := routes.Setup()
 	//6.注册服务（优雅关机）

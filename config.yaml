@@ -2,6 +2,8 @@ name: "web_app"
 mode: "dev"
 port: 8081
 version: "0.0.1"
+start_time: "2026-11-30"
+machine_id: 1
 log:
   level: "debug"
   filename: "web_app.log"
